@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Filtrar múltiplos de 3</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #74b9ff, #81ecec);
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin: 0;
+    }
+    .contenedor {
+      background: white;
+      padding: 25px;
+      border-radius: 15px;
+      box-shadow: 0 0 15px rgba(0,0,0,0.2);
+      text-align: center;
+      width: 350px;
+    }
+    button {
+      background: #6c5ce7;
+      color: white;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      cursor: pointer;
+      margin-top: 10px;
+      transition: background 0.3s;
+    }
+    button:hover {
+      background: #341f97;
+    }
+    #resultado {
+      margin-top: 15px;
+      font-weight: bold;
+      color: #2d3436;
+      word-wrap: break-word;
+    }
+  </style>
+</head>
+<body>
+  <div class="contenedor">
+    <h2>Filtrar múltiplos de 3</h2>
+    <p>Presiona el botón para mostrar los múltiplos de 3 del 1 al 100.</p>
+    <button onclick="mostrarMultiplos()">Mostrar múltiplos</button>
+    <p id="resultado"></p>
+  </div>
+
+  <script>
+    // Función que genera un arreglo del 1 al 100
+    function generarArreglo() {
+      const numeros = [];
+      for (let i = 1; i <= 100; i++) {
+        numeros.push(i);
+      }
+      return numeros;
+    }
+
+    // Función que filtra los múltiplos de 3
+    function filtrarMultiplosDe3(arreglo) {
+      return arreglo.filter(num => num % 3 === 0);
+    }
+
+    // Función que muestra el resultado en pantalla
+    function mostrarMultiplos() {
+      const arreglo = generarArreglo();
+      const multiplos = filtrarMultiplosDe3(arreglo);
+      document.getElementById("resultado").textContent = 
+        `Múltiplos de 3 (1 al 100): ${multiplos.join(", ")}`;
+    }
+  </script>
+</body>
+</html>
